@@ -29,7 +29,7 @@ An AI-powered mock interview platform that generates personalized interview ques
 | Layer | Technology |
 |---|---|
 | Frontend | Streamlit |
-| LLM | Groq API (llama-3.3-70b-versatile) |
+| LLM | Groq API (openai/gpt-oss-120b) |
 | NLP | sentence-transformers (all-MiniLM-L6-v2) |
 | Database | SQLite |
 | PDF Parsing | pdfplumber |

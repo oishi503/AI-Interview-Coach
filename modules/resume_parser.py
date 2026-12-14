@@ -54,7 +54,7 @@ No explanation outside the JSON. No markdown. Just the JSON object.
 """
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[
                 {
                     "role": "system",
@@ -167,7 +167,7 @@ No explanation outside the JSON. No markdown. Just the JSON array.
     for attempt in range(max_retries):
         try:
             response = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="openai/gpt-oss-120b",
                 messages=[
                    {
                        "role": "system",
