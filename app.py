@@ -7,6 +7,7 @@ from modules.resume_parser import extract_text_from_pdf, extract_skills_and_gene
 from database.db import (init_db, signup_user, login_user,
                           save_session, save_answer,
                           get_user_sessions, get_session_answers, get_user_stats)
+from modules import resume_parser
 
 # ── Page config ──────────────────────────────────────────────
 st.set_page_config(page_title="AI Interview Coach", page_icon="🤖", layout="centered")
@@ -774,6 +775,7 @@ elif st.session_state.page == "generating":
         st.rerun()
     else:
         st.error("Could not generate questions after 3 attempts. Please try again.")
+        st.code(resume_parser.LAST_ERROR or "No error captured (model returned empty or invalid list)")
         if st.button("🔄 Retry"):
             st.rerun()
         if st.button("Go Home"):

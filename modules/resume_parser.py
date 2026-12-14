@@ -3,10 +3,10 @@ import json
 from groq import Groq
 import os
 
-import os
 from dotenv import load_dotenv
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+LAST_ERROR = ""
 
 def extract_text_from_pdf(uploaded_file) -> str:
     with pdfplumber.open(uploaded_file) as pdf:
@@ -86,6 +86,7 @@ No explanation outside the JSON. No markdown. Just the JSON object.
         return None
     
 def generate_questions_for_role(role: str, weak_areas: list = None) -> list:
+    global LAST_ERROR
     import re
 
     if weak_areas:
@@ -196,6 +197,7 @@ No explanation outside the JSON. No markdown. Just the JSON array.
                 return questions
 
         except Exception as e:
+            LAST_ERROR = str(e)
             print(f"Question generation error (attempt {attempt + 1}): {e}")
             continue
 
